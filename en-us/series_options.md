@@ -753,16 +753,17 @@ class MinorSplitLineOpts(
     # Whether to show minor split lines. Not shown by default.
     is_show: bool = False,
 
-    # The width of the subseparator line.
-    width: Numeric = 1,
+    # The width of the minor split line. If it is not set, the default of the theme or of ECharts is used, which is 1 in ECharts.
+    width: Union[Numeric, None] = None,
 
-    # The type of separator line. Optional: 'solid', 'dashed', 'dotted'
-    type_: str = "solid",
+    # The type of the minor split line. Optional: 'solid', 'dashed', 'dotted'
+    # If it is not set, the default of the theme or of ECharts is used, which is 'solid' in ECharts.
+    type_: Union[str, None] = None,
 
     # Graphical transparency. Supports numbers from 0 to 1, with 0 not drawing the graph.
     opacity: Union[Numeric, None] = None,
 
-    # The style of the line
+    # The style of the line. Values that are set in it take precedence over width, type_ and opacity.
     linestyle_opts: Union[LineStyleOpts, dict, None] = None,
 )
 ```

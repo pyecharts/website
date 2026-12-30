@@ -754,16 +754,17 @@ class MinorSplitLineOpts(
     # 是否显示次分隔线。默认不显示。
     is_show: bool = False,
 
-    # 次分隔线线宽。
-    width: Numeric = 1,
+    # 次分隔线线宽。不设置时使用主题或 ECharts 的默认值，ECharts 默认为 1。
+    width: Union[Numeric, None] = None,
 
     # 次分隔线线的类型。可选：'solid'，'dashed'，'dotted'
-    type_: str = "solid",
+    # 不设置时使用主题或 ECharts 的默认值，ECharts 默认为 'solid'。
+    type_: Union[str, None] = None,
 
     # 图形透明度。支持从 0 到 1 的数字，为 0 时不绘制该图形。
     opacity: Union[Numeric, None] = None,
 
-    # 线的样式
+    # 线的样式。其中设置的值优先于 width、type_ 和 opacity。
     linestyle_opts: Union[LineStyleOpts, dict, None] = None,
 )
 ```
