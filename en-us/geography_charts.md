@@ -287,6 +287,18 @@ from pyecharts.datasets import COORDINATES
 COORDINATES.cutoff = 0.75
 ```
 
+> *func pyecharts.charts.Geo.add_geo_json*
+
+Use a custom GeoJSON map. You can choose any name for the map, set it with `maptype` in `add_schema`.
+```python
+def add_geo_json(
+    # Map data in GeoJSON format, by default the name of a region is `name` in the `properties` of the feature
+    geo_json: dict
+)
+```
+
+See `Map.add_geo_json` for an example and a note about the names.
+
 ### GeoRegionsOpts：Geo region options
 
 > *func pyecharts.options.GeoRegionsOpts*
@@ -477,6 +489,37 @@ def add(
     emphasis_itemstyle_opts: Union[opts.ItemStyleOpts, dict, None] = None,
 )
 ```
+
+> *func pyecharts.charts.Map.add_geo_json*
+
+Use a custom GeoJSON map. You can choose any name for the map, set it with `maptype` in `add`.
+```python
+def add_geo_json(
+    # Map data in GeoJSON format, by default the name of a region is `name` in the `properties` of the feature
+    geo_json: dict
+)
+```
+
+```python
+import json
+
+from pyecharts.charts import Map
+
+with open("demo.json", encoding="utf-8") as f:
+    geo_json = json.load(f)
+
+c = (
+    Map()
+    .add_geo_json(geo_json)
+    .add("Example", [("Region A", 1), ("Region B", 2)], maptype="demo")
+    .render()
+)
+```
+
+**Note:** ECharts has one map per name on a page, so please use different names for different maps.
+
+* `Grid` and `Timeline`: they raise a `ValueError` if two different custom maps have the same name, or if a custom map has the name of a built-in or registered map that is used in them too.
+* `Page` and `Tab`: they don't check the names. Each chart is right at first, but when it's drawn again, for example after a click on the legend, it uses the map that was registered last with that name.
 
 ### MapItem: map data item
 

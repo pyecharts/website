@@ -287,6 +287,18 @@ from pyecharts.datasets import COORDINATES
 COORDINATES.cutoff = 0.75
 ```
 
+> *func pyecharts.charts.Geo.add_geo_json*
+
+使用自定义的 GeoJSON 地图。地图名称可以自行定义，通过 `add_schema` 的 `maptype` 指定。
+```python
+def add_geo_json(
+    # GeoJSON 格式的地图数据，区域名称默认取自每个要素 `properties` 中的 `name`
+    geo_json: dict
+)
+```
+
+示例和注意事项参考 `Map.add_geo_json`。
+
 ### GeoRegionsOpts：Geo 区域样式配置
 
 > *func pyecharts.options.GeoRegionsOpts*
@@ -477,6 +489,37 @@ def add(
     emphasis_itemstyle_opts: Union[opts.ItemStyleOpts, dict, None] = None,
 )
 ```
+
+> *func pyecharts.charts.Map.add_geo_json*
+
+使用自定义的 GeoJSON 地图。地图名称可以自行定义，通过 `add` 的 `maptype` 指定。
+```python
+def add_geo_json(
+    # GeoJSON 格式的地图数据，区域名称默认取自每个要素 `properties` 中的 `name`
+    geo_json: dict
+)
+```
+
+```python
+import json
+
+from pyecharts.charts import Map
+
+with open("demo.json", encoding="utf-8") as f:
+    geo_json = json.load(f)
+
+c = (
+    Map()
+    .add_geo_json(geo_json)
+    .add("示例", [("区域 A", 1), ("区域 B", 2)], maptype="demo")
+    .render()
+)
+```
+
+**注意：** 在同一个页面中，ECharts 的每个地图名称只对应一份地图数据，因此不同的地图请使用不同的名称。
+
+* `Grid` 和 `Timeline`：如果两份不同的自定义地图同名，或者自定义地图与其中用到的内置地图或已注册的地图同名，会抛出 `ValueError`。
+* `Page` 和 `Tab`：不会检查名称。初次渲染时每个图表都是正确的，但图表重新绘制之后（例如点击图例），会使用最后注册的同名地图。
 
 ### MapItem：地图数据项
 
