@@ -297,7 +297,43 @@ def add_geo_json(
 )
 ```
 
-示例和注意事项参考 `Map.add_geo_json`。
+```python
+from pyecharts.charts import Geo
+
+geo_json = {
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {"name": "区域 A"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+            },
+        },
+        {
+            "type": "Feature",
+            "properties": {"name": "区域 B"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[10, 0], [20, 0], [20, 10], [10, 10], [10, 0]]],
+            },
+        },
+    ],
+}
+
+c = (
+    Geo()
+    .add_geo_json(geo_json)
+    .add_schema(maptype="demo")
+    .add_coordinate("地点 1", 5, 5)
+    .add_coordinate("地点 2", 15, 5)
+    .add("示例", [("地点 1", 1), ("地点 2", 2)])
+    .render()
+)
+```
+
+关于地图名称的注意事项参考 `Map.add_geo_json`。
 
 ### GeoRegionsOpts：Geo 区域样式配置
 
@@ -501,12 +537,29 @@ def add_geo_json(
 ```
 
 ```python
-import json
-
 from pyecharts.charts import Map
 
-with open("demo.json", encoding="utf-8") as f:
-    geo_json = json.load(f)
+geo_json = {
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {"name": "区域 A"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+            },
+        },
+        {
+            "type": "Feature",
+            "properties": {"name": "区域 B"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[10, 0], [20, 0], [20, 10], [10, 10], [10, 0]]],
+            },
+        },
+    ],
+}
 
 c = (
     Map()
@@ -518,7 +571,7 @@ c = (
 
 **注意：** 在同一个页面中，ECharts 的每个地图名称只对应一份地图数据，因此不同的地图请使用不同的名称。
 
-* `Grid` 和 `Timeline`：如果两份不同的自定义地图同名，或者自定义地图与其中用到的内置地图或已注册的地图同名，会抛出 `ValueError`。
+* `Grid` 和 `Timeline`（2.1.1 及以上版本）：支持自定义地图。如果两份不同的自定义地图同名，或者自定义地图与其中用到的内置地图或已注册的地图同名，会抛出 `ValueError`。在 2.1.0 版本中，它们不会显示自定义地图，也不会检查名称。
 * `Page` 和 `Tab`：不会检查名称。初次渲染时每个图表都是正确的，但图表重新绘制之后（例如点击图例），会使用最后注册的同名地图。
 
 ### MapItem：地图数据项

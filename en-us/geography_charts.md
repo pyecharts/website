@@ -297,7 +297,43 @@ def add_geo_json(
 )
 ```
 
-See `Map.add_geo_json` for an example and a note about the names.
+```python
+from pyecharts.charts import Geo
+
+geo_json = {
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {"name": "Region A"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+            },
+        },
+        {
+            "type": "Feature",
+            "properties": {"name": "Region B"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[10, 0], [20, 0], [20, 10], [10, 10], [10, 0]]],
+            },
+        },
+    ],
+}
+
+c = (
+    Geo()
+    .add_geo_json(geo_json)
+    .add_schema(maptype="demo")
+    .add_coordinate("Place 1", 5, 5)
+    .add_coordinate("Place 2", 15, 5)
+    .add("Example", [("Place 1", 1), ("Place 2", 2)])
+    .render()
+)
+```
+
+See `Map.add_geo_json` for a note about the names of maps.
 
 ### GeoRegionsOpts：Geo region options
 
@@ -501,12 +537,29 @@ def add_geo_json(
 ```
 
 ```python
-import json
-
 from pyecharts.charts import Map
 
-with open("demo.json", encoding="utf-8") as f:
-    geo_json = json.load(f)
+geo_json = {
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {"name": "Region A"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+            },
+        },
+        {
+            "type": "Feature",
+            "properties": {"name": "Region B"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[10, 0], [20, 0], [20, 10], [10, 10], [10, 0]]],
+            },
+        },
+    ],
+}
 
 c = (
     Map()
@@ -518,7 +571,7 @@ c = (
 
 **Note:** ECharts has one map per name on a page, so please use different names for different maps.
 
-* `Grid` and `Timeline`: they raise a `ValueError` if two different custom maps have the same name, or if a custom map has the name of a built-in or registered map that is used in them too.
+* `Grid` and `Timeline` (since 2.1.1): they draw custom maps, and raise a `ValueError` if two different custom maps have the same name, or if a custom map has the name of a built-in or registered map that is used in them too. In 2.1.0, they don't draw custom maps and don't check the names.
 * `Page` and `Tab`: they don't check the names. Each chart is right at first, but when it's drawn again, for example after a click on the legend, it uses the map that was registered last with that name.
 
 ### MapItem: map data item
